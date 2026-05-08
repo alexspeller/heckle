@@ -1,0 +1,9 @@
+{
+  "name": "heckle",
+  "description": "Heckle your dev page from the browser. Captures in-browser edits (DevTools CSS, DOM tweaks, annotations, text edits), tweaks-panel picks, and chat — pushed to Claude Code via a Channel.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Alex Speller"
+  },
+  "license": "MIT"
+}

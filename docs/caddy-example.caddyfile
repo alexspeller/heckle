@@ -1,0 +1,26 @@
+# Example Caddyfile fragment for proxying heckle through your
+# HTTPS dev origin. Drop this `handle_path` block into your existing site
+# config — it only takes effect for requests under /__heckle/*.
+#
+# Without this proxy, an HTTPS dev page can't load `http://localhost:9223/heckle.js`
+# (mixed content) and the WebSocket can't connect to ws://localhost:9223/ws.
+# By proxying both through your same-origin Caddy, the script src and the
+# WebSocket end up wss://your-dev-host/__heckle/ws — no mixed content.
+#
+# Then in your dev HTML:
+#   <script src="/__heckle/heckle.js" defer></script>
+# heckle.js derives its WS URL from its own src, so this works out of the box.
+
+localhost:5000 {
+    # heckle HTTP+WS server, running on localhost:9223
+    handle_path /__heckle/* {
+        reverse_proxy localhost:9223
+    }
+
+    # ... your existing routes ...
+    # reverse_proxy localhost:3000   # rails / next / etc.
+}
+
+# If you run multiple dev sites and want to share one MCP server, repeat the
+# handle_path block in each site config. The MCP server multiplexes sessions
+# by WebSocket connection — each browser tab gets its own session.

@@ -1,0 +1,56 @@
+{
+  "name": "heckle",
+  "version": "0.1.0",
+  "description": "Heckle your dev page from the browser; Claude Code listens. MCP server that captures in-browser edits, design tweaks, and chat, and pushes them to Claude via a Channel.",
+  "type": "module",
+  "bin": {
+    "heckle": "./dist/server/index.js"
+  },
+  "files": [
+    "dist",
+    ".claude-plugin",
+    ".mcp.json",
+    "tweaks.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "dev:server": "tsc -p tsconfig.server.json --watch",
+    "test": "vitest run tests/unit",
+    "test:e2e": "vitest run tests/integration",
+    "test:all": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.client.json",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@types/ws": "^8.18.1",
+    "modern-screenshot": "^4.7.0",
+    "nanoid": "^5.0.9",
+    "ws": "^8.20.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.11",
+    "happy-dom": "^20.9.0",
+    "playwright": "^1.59.1",
+    "preact": "^10.24.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  },
+  "overrides": {
+    "devtools-protocol": "$devtools-protocol"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexspeller/heckle"
+  }
+}
